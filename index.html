@@ -48,6 +48,21 @@
   },
   "areaServed": ["Washington DC", "New York", "Miami", "Philadelphia", "Raleigh", "Atlanta", "Los Angeles", "Richmond", "Louisville", "St. Petersburg"],
   "serviceType": "Salesforce Consulting",
+  "founder": {
+    "@type": "Person",
+    "@id": "https://www.blueenginesolutions.com/about-us#jon-mervis",
+    "name": "Jon Mervis",
+    "jobTitle": "Founder",
+    "url": "https://www.blueenginesolutions.com/about-us"
+  },
+  "knowsAbout": ["Salesforce", "Salesforce managed services", "Salesforce integrations", "Connecting Claude to Salesforce", "Agentforce", "Nonprofit Salesforce"],
+  "subjectOf": {
+    "@type": "NewsArticle",
+    "headline": "Inside Marc Benioff's race to save Salesforce from existential software doom",
+    "url": "https://www.marketwatch.com/story/inside-marc-benioffs-race-to-save-salesforce-from-existential-software-doom-822cb488",
+    "datePublished": "2026-12-14",
+    "publisher": { "@type": "Organization", "name": "MarketWatch", "parentOrganization": { "@type": "Organization", "name": "Dow Jones" } }
+  },
   "sameAs": [
     "https://www.linkedin.com/company/blue-engine-solutions",
     "https://www.facebook.com/BlueEngineSalesforce",
@@ -107,6 +122,13 @@ p{font-family:'Epilogue',sans-serif;font-weight:300;line-height:1.8;color:var(--
 .hero-badge{position:absolute;bottom:2rem;right:3rem;z-index:10;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-radius:10px;padding:.9rem 1.25rem;box-shadow:0 8px 32px rgba(0,0,0,.3);opacity:0;animation:fadeIn .8s 1.1s forwards;}
 .hero-badge-num{font-size:2rem;line-height:1;color:var(--navy);font-weight:800;}
 .hero-badge-label{font-size:.68rem;color:var(--mid);font-weight:500;margin-top:.2rem;}
+.hero-proof{position:absolute;bottom:2rem;right:3rem;z-index:10;display:flex;gap:.75rem;align-items:stretch;opacity:0;animation:fadeIn .8s 1.1s forwards;}
+.hero-proof .hero-badge{position:static;opacity:1;animation:none;}
+.hero-badge-press{display:flex;flex-direction:column;justify-content:center;gap:.5rem;text-decoration:none;transition:transform .15s cubic-bezier(.34,1.56,.64,1);}
+.hero-badge-press .hero-badge-label{margin-top:0;}
+.hero-badge-press img{height:20px;width:auto;display:block;}
+.hero-badge-press:hover{transform:translateY(-1px);}
+.hero-badge-press:focus-visible{outline:2px solid #fff;outline-offset:3px;}
 
 /* ── CLIENT LOGOS ── */
 .clients-strip{padding:3.5rem 5rem;background:#e8e8e8;border-top:1px solid #d0d0d0;border-bottom:1px solid #d0d0d0;}
@@ -118,6 +140,7 @@ p{font-family:'Epilogue',sans-serif;font-weight:300;line-height:1.8;color:var(--
 .client-logo-item{display:flex;align-items:center;justify-content:center;opacity:.85;transition:opacity .3s;}
 .client-logo-item:hover{opacity:1;}
 .client-logo-item img{height:52px;width:auto;max-width:180px;object-fit:contain;}
+
 
 /* ── SECTION SHARED ── */
 .section-label{font-family:'Epilogue',sans-serif;font-size:0.875rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--teal-deep);margin-bottom:1.25rem;display:block;}
@@ -260,7 +283,10 @@ p{font-family:'Epilogue',sans-serif;font-weight:300;line-height:1.8;color:var(--
 @media(max-width:960px){
   .hero{height:auto;max-height:none;align-items:flex-start;}
   .hero-content{padding:calc(72px + 3rem) 1.5rem 4rem;max-width:100%;}
-  .hero-badge{bottom:1rem;right:1rem;}
+  .hero-proof{bottom:1.5rem;left:1.5rem;right:1.5rem;}
+  .hero-proof .hero-badge{flex:1;min-width:0;padding:.75rem 1rem;}
+  .hero-badge-press img{height:17px;}
+  .hero-content{padding-bottom:8.5rem;}
   .clients-strip{padding:3rem 1.5rem;}
   .clients-logos{gap:2.5rem;}
   .problem-section,.why-section,.services-section,.testimonials-section,.final-cta,.health-banner{padding:5rem 1.5rem;}
@@ -300,7 +326,10 @@ p{font-family:'Epilogue',sans-serif;font-weight:300;line-height:1.8;color:var(--
       <a href="/health-assessment/" class="btn btn-blue">Get a free health check →</a>
     </div>
   </div>
-  <div class="hero-badge"><div class="hero-badge-num">4.9</div><div class="hero-badge-label">AppExchange Rating</div></div>
+  <div class="hero-proof">
+    <a class="hero-badge hero-badge-press" href="/connect-claude-to-salesforce" aria-label="As seen in MarketWatch: read Jon's quote on using Claude with Salesforce"><div class="hero-badge-label">As seen in</div><img src="/brand_assets/press/marketwatch-logo-navy.svg" alt="MarketWatch" width="140" height="20"></a>
+    <div class="hero-badge"><div class="hero-badge-num">4.9</div><div class="hero-badge-label">AppExchange Rating</div></div>
+  </div>
 </section>
 
 <!-- ── 2. CLIENT LOGOS ── -->
@@ -317,6 +346,7 @@ p{font-family:'Epilogue',sans-serif;font-weight:300;line-height:1.8;color:var(--
     </div>
   </div>
 </div>
+
 
 <!-- ── 3. SOUND FAMILIAR ── -->
 <section class="problem-section" id="services">

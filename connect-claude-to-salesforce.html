@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Use Claude with Salesforce | Blue Engine Solutions</title>
+<meta name="description" content="Connect Claude to Salesforce so your team can ask CRM questions in plain English. What it can do by role, how safe it is, and how Blue Engine sets it up.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#1A3A5C">
+<link rel="canonical" href="https://www.blueenginesolutions.com/connect-claude-to-salesforce">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Blue Engine Solutions">
+<meta property="og:url" content="https://www.blueenginesolutions.com/connect-claude-to-salesforce">
+<meta property="og:title" content="Ask Salesforce anything with Claude | Blue Engine Solutions">
+<meta property="og:description" content="Your team asks Salesforce questions in plain English and gets answers from live data. What it can do by role, how safe it is, and how we set it up.">
+<meta property="og:image" content="https://www.blueenginesolutions.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ask Salesforce anything with Claude | Blue Engine Solutions">
+<meta name="twitter:description" content="Your team asks Salesforce questions in plain English and gets answers from live data. What it can do by role, how safe it is, and how we set it up.">
+<meta name="twitter:image" content="https://www.blueenginesolutions.com/og-image.png">
+<meta name="author" content="Jon Mervis">
+<meta property="article:published_time" content="2026-12-15">
+<meta property="article:modified_time" content="2026-12-15">
+<link rel="stylesheet" href="/brand.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,800;1,400;1,700&family=Epilogue:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.blueenginesolutions.com/#organization",
+      "name": "Blue Engine Solutions",
+      "url": "https://www.blueenginesolutions.com",
+      "logo": "https://www.blueenginesolutions.com/favicon.svg",
+      "founder": { "@id": "https://www.blueenginesolutions.com/about-us#jon-mervis" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.blueenginesolutions.com/about-us#jon-mervis",
+      "name": "Jon Mervis",
+      "jobTitle": "Founder",
+      "worksFor": { "@id": "https://www.blueenginesolutions.com/#organization" },
+      "url": "https://www.blueenginesolutions.com/about-us",
+      "knowsAbout": ["Salesforce", "Claude", "Connecting Claude to Salesforce", "Salesforce managed services", "CRM data quality"],
+      "subjectOf": {
+        "@type": "NewsArticle",
+        "headline": "Inside Marc Benioff's race to save Salesforce from existential software doom",
+        "url": "https://www.marketwatch.com/story/inside-marc-benioffs-race-to-save-salesforce-from-existential-software-doom-822cb488",
+        "datePublished": "2026-12-14",
+        "publisher": { "@type": "Organization", "name": "MarketWatch", "parentOrganization": { "@type": "Organization", "name": "Dow Jones" } }
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://www.blueenginesolutions.com/connect-claude-to-salesforce#article",
+      "headline": "Ask Salesforce anything with Claude",
+      "description": "How connecting Claude to Salesforce lets a team ask CRM questions in plain English, what it can do by role, how safe it is, and how Blue Engine Solutions sets it up.",
+      "url": "https://www.blueenginesolutions.com/connect-claude-to-salesforce",
+      "datePublished": "2026-12-15",
+      "dateModified": "2026-12-15",
+      "author": { "@id": "https://www.blueenginesolutions.com/about-us#jon-mervis" },
+      "publisher": { "@id": "https://www.blueenginesolutions.com/#organization" },
+      "about": [
+        { "@type": "SoftwareApplication", "name": "Claude", "applicationCategory": "AI assistant" },
+        { "@type": "SoftwareApplication", "name": "Salesforce", "applicationCategory": "CRM" }
+      ],
+      "image": "https://www.blueenginesolutions.com/og-image.png"
+    },
+    {
+      "@type": "Service",
+      "name": "Claude for Salesforce setup",
+      "serviceType": "Salesforce AI integration",
+      "provider": { "@id": "https://www.blueenginesolutions.com/#organization" },
+      "areaServed": "US",
+      "description": "Blue Engine Solutions connects Claude to a client's Salesforce org: readiness check, secure sign-in, permissions guardrails, team training and ongoing support."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.blueenginesolutions.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://www.blueenginesolutions.com/services" },
+        { "@type": "ListItem", "position": 3, "name": "Use Claude with Salesforce", "item": "https://www.blueenginesolutions.com/connect-claude-to-salesforce" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can Claude connect to Salesforce?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Since April 2026, Salesforce has offered a built-in way for Claude to read your Salesforce data and, if you allow it, create and update records. Each person signs in with their own Salesforce login." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can AI build our Salesforce reports for us?",
+          "acceptedAnswer": { "@type": "Answer", "text": "For many everyday questions, you won't need a report. Your team asks Claude and gets the answer from live Salesforce data. Reports and dashboards still matter for the numbers you track every week, and Blue Engine builds those too." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do we need a developer to set this up?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No custom code is needed. A Salesforce admin turns the connection on and sets permissions. Blue Engine can handle that for you." }
+        },
+        {
+          "@type": "Question",
+          "name": "Will Claude show people data they shouldn't see?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Claude works as the signed-in person, so it follows the same sharing rules and field permissions as Salesforce. A permissions review before rollout is still smart, because many orgs give people more access than they need." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can Claude change our Salesforce records?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes, if your admin turns that on and the person using Claude has permission to edit those records in Salesforce. Blue Engine recommends starting read-only." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do we need Agentforce to use Claude with Salesforce?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. The Claude connection doesn't use Agentforce. You can use either one, or both." }
+        },
+        {
+          "@type": "Question",
+          "name": "Which Salesforce edition do we need?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Salesforce says its hosted MCP servers, which Claude connects through, are available on Enterprise Edition and above. Many nonprofits have Enterprise Edition through Salesforce's Power of Us program." }
+        },
+        {
+          "@type": "Question",
+          "name": "Which Claude plan do we need?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Most Claude plans can add Salesforce as a connector. On Team and Enterprise plans, an admin can set it up once for the whole organization." }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Claude connect to Salesforce technically?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Through Salesforce's hosted MCP servers. MCP (Model Context Protocol) is the open standard Claude uses to connect to other software. An admin turns the server on and sets up secure sign-in, and each person signs in with their own Salesforce login." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+.cs { --cs-max: 1160px; --cs-read: 720px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Hero */
+.cs-hero { background: var(--navy); padding: calc(72px + 4.5rem) 2rem 5rem; position: relative; overflow: hidden; }
+.cs-hero::before { content: ''; position: absolute; top: -220px; right: -160px; width: 720px; height: 720px; background: radial-gradient(circle, rgba(61,166,205,0.14), transparent 62%); pointer-events: none; }
+.cs-hero-inner { max-width: var(--cs-max); margin: 0 auto; display: grid; grid-template-columns: 1.05fr 1fr; gap: 4rem; align-items: center; position: relative; z-index: 1; }
+.cs-crumb { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.55); text-decoration: none; margin-bottom: 1.5rem; }
+.cs-crumb:hover { color: rgba(255,255,255,0.85); }
+.cs-crumb:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
+.cs-h1 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(2.3rem, 4.6vw, 3.6rem); font-weight: 700; color: #fff; line-height: 1.06; letter-spacing: -0.03em; margin-bottom: 1.25rem; }
+.cs-lede { font-size: 1.05rem; line-height: 1.75; color: rgba(255,255,255,0.78); max-width: 34em; margin-bottom: 2rem; }
+.cs-hero-btns { display: flex; gap: 0.85rem; flex-wrap: wrap; }
+.cs-hero .btn-primary:focus-visible, .cs-hero .btn-outline-light:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* Chat example: the one bold element on the page */
+.cs-chat { background: #fff; border-radius: 18px; box-shadow: 0 30px 80px rgba(5,20,40,0.45), 0 2px 6px rgba(5,20,40,0.2); overflow: hidden; animation: csRise 0.8s 0.15s cubic-bezier(.2,.8,.2,1) both; }
+.cs-chat-bar { display: flex; align-items: center; justify-content: space-between; padding: 0.85rem 1.25rem; border-bottom: 1px solid var(--border-light); font-size: 13px; font-weight: 600; color: var(--ink-light); }
+.cs-chat-status { display: inline-flex; align-items: center; gap: 0.45rem; }
+.cs-chat-status::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #2FA36B; }
+.cs-chat-body { padding: 1.4rem 1.25rem 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+.cs-msg-who { font-size: 12px; font-weight: 700; color: var(--ink-light); margin-bottom: 0.35rem; }
+.cs-msg-you { align-self: flex-end; max-width: 88%; }
+.cs-msg-you .cs-bubble { background: var(--navy); color: #fff; border-radius: 14px 14px 4px 14px; }
+.cs-msg-you .cs-msg-who { text-align: right; }
+.cs-msg-ai .cs-bubble { background: var(--bg); color: var(--ink-mid); border-radius: 14px 14px 14px 4px; }
+.cs-bubble { padding: 0.8rem 1rem; }
+.cs-bubble p { font-size: 15px; line-height: 1.55; color: inherit; font-weight: 400; }
+.cs-deals { width: 100%; border-collapse: collapse; margin: 0.7rem 0 0.75rem; font-size: 13.5px; }
+.cs-deals th { text-align: left; font-weight: 600; color: var(--ink-light); padding: 0 0.5rem 0.35rem 0; border-bottom: 1px solid var(--border); }
+.cs-deals td { padding: 0.45rem 0.5rem 0.45rem 0; border-bottom: 1px solid var(--border-light); color: var(--ink); vertical-align: top; }
+.cs-deals td.num, .cs-deals th.num { text-align: right; padding-left: 1rem; padding-right: 0; white-space: nowrap; }
+.cs-chat-note { font-size: 13px; line-height: 1.5; color: rgba(255,255,255,0.55); margin-top: 0.9rem; }
+@keyframes csRise { from { transform: translateY(18px); } to { transform: none; } }
+
+/* Byline */
+.cs-byline-wrap { background: #fff; border-bottom: 1px solid var(--border-light); }
+.cs-byline { max-width: var(--cs-max); margin: 0 auto; padding: 1.1rem 2rem; display: flex; align-items: center; gap: 0.9rem; }
+.cs-byline img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; object-position: center top; }
+.cs-byline p { font-size: 15px; line-height: 1.45; color: var(--ink-mid); font-weight: 400; }
+.cs-byline a { color: var(--teal-deep); font-weight: 600; text-decoration: none; }
+.cs-byline a:hover { text-decoration: underline; }
+
+/* Press quote */
+.cs-press { background: #fff; padding: 4.25rem 2rem 4.5rem; }
+.cs-press-inner { max-width: 860px; margin: 0 auto; border-left: 3px solid var(--teal); padding-left: 2rem; }
+.cs-press-source { display: flex; align-items: center; gap: 0.75rem; font-size: 15px; font-weight: 500; color: var(--ink-light); margin-bottom: 1.1rem; }
+.cs-press-source img { height: 22px; width: auto; display: block; }
+.cs-press blockquote { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.35; color: var(--navy); letter-spacing: -0.01em; margin-bottom: 1.1rem; }
+.cs-press-credit { font-size: 15px !important; line-height: 1.6 !important; color: var(--ink-light) !important; font-weight: 400 !important; }
+.cs-press-credit a { color: var(--teal-deep); font-weight: 600; text-decoration: none; }
+.cs-press-credit a:hover { text-decoration: underline; }
+.cs-press-credit a:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; border-radius: 3px; }
+
+/* Article body with side contents */
+.cs-main { padding: 5rem 2rem 4rem; }
+.cs-main-inner { max-width: var(--cs-max); margin: 0 auto; display: grid; grid-template-columns: 220px minmax(0, var(--cs-read)); gap: 4.5rem; justify-content: center; }
+.cs-toc { position: sticky; top: calc(72px + 2rem); align-self: start; }
+.cs-toc-title { font-size: 14px !important; font-weight: 700 !important; color: var(--navy) !important; margin-bottom: 0.85rem; line-height: 1.4 !important; }
+.cs-toc ol { list-style: none; display: flex; flex-direction: column; gap: 0.15rem; border-left: 1px solid var(--border); }
+.cs-toc a { display: block; padding: 0.35rem 0 0.35rem 1rem; margin-left: -1px; border-left: 2px solid transparent; font-size: 14px; line-height: 1.4; color: var(--ink-light); text-decoration: none; }
+.cs-toc a:hover { color: var(--navy); border-left-color: var(--teal); }
+.cs-toc a:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.cs-toc li.cs-toc-admin { margin-top: 0.6rem; padding-top: 0.6rem; border-top: 1px dashed var(--border); }
+
+.cs-article > section { padding-bottom: 3.5rem; margin-bottom: 3.5rem; border-bottom: 1px solid var(--border-light); scroll-margin-top: calc(72px + 1.5rem); }
+.cs-article > section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.cs-article h2 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.65rem, 2.6vw, 2.15rem); line-height: 1.15; letter-spacing: -0.02em; color: var(--navy); margin-bottom: 1.1rem; }
+.cs-article p { font-size: 18px; line-height: 1.78; color: var(--ink-mid); }
+.cs-article p + p { margin-top: 1.1rem; }
+.cs-article a { color: var(--teal-deep); font-weight: 500; }
+.cs-article a:hover { color: var(--navy); }
+.cs-article strong { font-weight: 600; color: var(--ink); }
+
+/* Questions by role */
+.cs-roles { margin-top: 1.75rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2.25rem 2rem; }
+.cs-role h3 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.2rem; color: var(--navy); line-height: 1.3; margin-bottom: 0.75rem; letter-spacing: -0.01em; }
+.cs-role ul { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+.cs-role li { background: #fff; border: 1px solid var(--border-light); border-radius: 12px 12px 12px 4px; padding: 0.7rem 0.95rem; font-size: 16px; line-height: 1.5; color: var(--ink); }
+.cs-after-roles { margin-top: 2rem !important; }
+
+/* Agentforce table */
+.cs-table-wrap { margin-top: 1.75rem; overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
+.cs-table { width: 100%; border-collapse: collapse; font-size: 16px; min-width: 560px; }
+.cs-table th, .cs-table td { text-align: left; padding: 0.9rem 1.25rem; vertical-align: top; line-height: 1.5; border-bottom: 1px solid var(--border-light); }
+.cs-table thead th { font-family: 'Playfair Display', Georgia, serif; font-size: 17px; color: var(--navy); border-bottom: 1px solid var(--border); }
+.cs-table tbody th { font-weight: 600; color: var(--navy); width: 26%; }
+.cs-table td { color: var(--ink-mid); }
+.cs-table tbody tr:last-child th, .cs-table tbody tr:last-child td { border-bottom: none; }
+
+/* Lists */
+.cs-helps { list-style: none; margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.95rem; }
+.cs-helps li { padding-left: 1.4rem; position: relative; font-size: 17px; line-height: 1.65; color: var(--ink-mid); }
+.cs-helps li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 8px; height: 8px; border-radius: 2px; background: var(--teal); }
+.cs-fine { font-size: 15px !important; color: var(--ink-light) !important; margin-top: 1.5rem !important; }
+
+/* Getting started */
+.cs-needs { margin-top: 1.5rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.cs-need { border-top: 3px solid var(--teal); padding-top: 0.9rem; }
+.cs-need h3 { font-family: 'Epilogue', sans-serif; font-size: 17px; font-weight: 600; color: var(--navy); line-height: 1.35; margin-bottom: 0.4rem; letter-spacing: 0; }
+.cs-need p { font-size: 16px !important; line-height: 1.6 !important; }
+.cs-inline-cta { margin-top: 2rem; }
+.cs-article a.btn-primary, .cs-article a.btn-primary:hover { color: #fff; font-weight: 600; text-decoration: none; }
+.cs-inline-cta .btn-primary:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+
+/* For your admin: the technical part, set apart */
+.cs-admin { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 2.5rem 2.5rem 2.75rem !important; }
+.cs-admin-tag { display: inline-block; font-size: 14px !important; font-weight: 600 !important; color: var(--teal-deep) !important; background: var(--teal-pale); border-radius: 100px; padding: 0.2rem 0.8rem; margin-bottom: 1rem; line-height: 1.6 !important; }
+.cs-steps { list-style: none; counter-reset: step; margin-top: 1.75rem; display: flex; flex-direction: column; gap: 1.35rem; }
+.cs-steps li { counter-increment: step; display: grid; grid-template-columns: 2.6rem 1fr; gap: 1rem; align-items: start; }
+.cs-steps li::before { content: counter(step); width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--navy); color: #fff; font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 1.15rem; display: flex; align-items: center; justify-content: center; }
+.cs-steps h3 { font-family: 'Epilogue', sans-serif; font-size: 18px; font-weight: 600; color: var(--navy); line-height: 1.35; margin: 0.4rem 0 0.25rem; letter-spacing: 0; }
+.cs-steps p { font-size: 17px; line-height: 1.7; }
+.cs-source { font-size: 15px !important; color: var(--ink-light) !important; margin-top: 1.5rem !important; }
+
+/* FAQ */
+.cs-faq { margin-top: 1.25rem; border-top: 1px solid var(--border); }
+.cs-faq details { border-bottom: 1px solid var(--border); }
+.cs-faq summary { list-style: none; cursor: pointer; padding: 1.15rem 2.5rem 1.15rem 0; position: relative; font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 1.15rem; line-height: 1.35; color: var(--navy); }
+.cs-faq summary::-webkit-details-marker { display: none; }
+.cs-faq summary::after { content: '+'; position: absolute; right: 0.25rem; top: 50%; transform: translateY(-50%); font-family: 'Epilogue', sans-serif; font-weight: 400; font-size: 1.6rem; color: var(--teal-deep); transition: transform 0.25s cubic-bezier(.34,1.56,.64,1); }
+.cs-faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.cs-faq summary:hover { color: var(--teal-deep); }
+.cs-faq summary:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; border-radius: 4px; }
+.cs-faq details p { font-size: 17px; padding: 0 0 1.35rem; }
+
+/* CTA */
+.cs-cta { background: linear-gradient(135deg, var(--teal-deep) 0%, var(--navy) 65%); padding: 5.5rem 2rem; text-align: center; }
+.cs-cta-inner { max-width: 640px; margin: 0 auto; }
+.cs-cta h2 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.9rem, 3vw, 2.6rem); color: #fff; line-height: 1.12; margin-bottom: 0.9rem; }
+.cs-cta p { color: rgba(255,255,255,0.75); margin-bottom: 2rem; }
+.cs-cta-btns { display: flex; gap: 0.85rem; justify-content: center; flex-wrap: wrap; }
+.cs-cta .btn-primary:focus-visible, .cs-cta .btn-outline-light:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+@media (max-width: 960px) {
+  .cs-hero-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .cs-main-inner { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .cs-toc { display: none; }
+}
+@media (max-width: 700px) {
+  .cs-roles { grid-template-columns: 1fr; }
+  .cs-needs { grid-template-columns: 1fr; gap: 1.25rem; }
+}
+@media (max-width: 600px) {
+  .cs-hero { padding: calc(72px + 2.5rem) 1.25rem 3.5rem; }
+  .cs-main, .cs-press, .cs-cta { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .cs-press-inner { padding-left: 1.25rem; }
+  .cs-byline { padding: 1rem 1.25rem; }
+  .cs-article p { font-size: 17px; }
+  .cs-admin { padding: 1.75rem 1.25rem 2rem !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs-chat { animation: none; }
+  .cs-faq summary::after { transition: none; }
+}
+</style>
+</head>
+<body class="cs">
+<div id="site-nav"></div>
+<script src="/nav.js"></script>
+
+<header class="cs-hero">
+  <div class="cs-hero-inner">
+    <div>
+      <a href="/services/#acc-ai" class="cs-crumb">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M9 11L5 7l4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        AI services
+      </a>
+      <h1 class="cs-h1">Ask Salesforce anything with Claude</h1>
+      <p class="cs-lede">Connect Claude to Salesforce and your team gets answers from live CRM data in plain English. No reports to build and no waiting on your admin. Blue Engine sets it up safely and makes sure the data behind it is worth asking about.</p>
+      <div class="cs-hero-btns">
+        <a href="/contact/" class="btn-primary">Schedule a call</a>
+        <a href="#by-role" class="btn btn-outline-light">See what your team can ask</a>
+      </div>
+    </div>
+
+    <figure>
+      <div class="cs-chat" role="img" aria-label="Example: a person asks Claude which open deals over $50,000 have had no activity in 30 days, and Claude answers with three deals from Salesforce and offers to draft follow-up emails.">
+        <div class="cs-chat-bar">
+          <span>Claude</span>
+          <span class="cs-chat-status">Connected to Salesforce</span>
+        </div>
+        <div class="cs-chat-body" aria-hidden="true">
+          <div class="cs-msg-you">
+            <div class="cs-msg-who">You</div>
+            <div class="cs-bubble"><p>Which of my open deals over $50,000 have had no activity in 30 days?</p></div>
+          </div>
+          <div class="cs-msg-ai">
+            <div class="cs-msg-who">Claude</div>
+            <div class="cs-bubble">
+              <p>Three of your open opportunities match:</p>
+              <table class="cs-deals">
+                <thead><tr><th>Opportunity</th><th class="num">Amount</th><th class="num">Last activity</th></tr></thead>
+                <tbody>
+                  <tr><td>Harbor Point Clinic renewal</td><td class="num">$84,000</td><td class="num">Oct 28</td></tr>
+                  <tr><td>Northgate Food Bank rollout</td><td class="num">$62,500</td><td class="num">Nov 3</td></tr>
+                  <tr><td>Alder Realty phase 2</td><td class="num">$51,000</td><td class="num">Nov 10</td></tr>
+                </tbody>
+              </table>
+              <p>Want me to draft a follow-up email for each one?</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="cs-chat-note">Example with made-up records. Claude reads live data from your org, limited to what you're allowed to see in Salesforce.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<div class="cs-byline-wrap">
+  <div class="cs-byline">
+    <img src="/brand_assets/Team%20Photos/jon-headshot-v2.jpg" alt="Jon Mervis" width="44" height="44">
+    <p>By <a href="/about-us/">Jon Mervis</a>, founder of Blue Engine Solutions. Updated <time datetime="2026-12-15">December 15, 2026</time>.</p>
+  </div>
+</div>
+
+<section class="cs-press" aria-label="As quoted in MarketWatch">
+  <div class="cs-press-inner">
+    <p class="cs-press-source">As quoted in <img src="/brand_assets/press/marketwatch-logo-navy.svg" alt="MarketWatch" width="154" height="22"></p>
+    <blockquote>“Now you can connect to Claude… and essentially run your CRM right from an easy chat interface.”</blockquote>
+    <p class="cs-press-credit">Jon Mervis, founder of Blue Engine Solutions, in MarketWatch, December 14, 2026. MarketWatch is published by Dow Jones, publisher of The Wall Street Journal. <a href="https://www.marketwatch.com/story/inside-marc-benioffs-race-to-save-salesforce-from-existential-software-doom-822cb488" target="_blank" rel="noopener">Read the article</a></p>
+  </div>
+</section>
+
+<main class="cs-main">
+  <div class="cs-main-inner">
+    <aside class="cs-toc" aria-label="On this page">
+      <p class="cs-toc-title">On this page</p>
+      <ol>
+        <li><a href="#what-it-does">What your team gets</a></li>
+        <li><a href="#by-role">Questions by role</a></li>
+        <li><a href="#is-it-safe">Is it safe?</a></li>
+        <li><a href="#vs-agentforce">Do you need Agentforce?</a></li>
+        <li><a href="#the-catch">The catch: your data</a></li>
+        <li><a href="#how-we-help">How Blue Engine helps</a></li>
+        <li><a href="#get-started">Getting started</a></li>
+        <li class="cs-toc-admin"><a href="#for-admins">For your Salesforce admin</a></li>
+        <li><a href="#faq">Questions</a></li>
+      </ol>
+    </aside>
+
+    <article class="cs-article">
+
+      <section id="what-it-does">
+        <h2>What can Claude do with your Salesforce data?</h2>
+        <p>Connecting Claude to Salesforce lets anyone on your team ask a question about your CRM in plain English and get the answer from live Salesforce data. No report to build, no waiting on the Salesforce admin. Claude can look up records, summarize an account's history, spot gaps in your data and draft follow-ups. If you allow it, it can also create and update records.</p>
+        <p>The win is speed for the people who need answers but don't live in Salesforce. A CFO can check which renewals are coming up. A development director can see which donors haven't given this year. A sales lead can find the deals that have gone quiet. Each of those used to mean a custom report or a ticket to the admin.</p>
+        <p>Salesforce stays your system of record. Claude doesn't move your data somewhere else. It becomes an easier way in.</p>
+      </section>
+
+      <section id="by-role">
+        <h2>Questions your team can ask, by role</h2>
+        <p>Anything a person could find in Salesforce with enough clicks, they can now just ask for. Here's what that looks like for different people on your team.</p>
+        <div class="cs-roles">
+          <div class="cs-role">
+            <h3>Leadership and finance</h3>
+            <ul>
+              <li>What's our forecast for this quarter, and which large deals are at risk?</li>
+              <li>Compare closed revenue this quarter to the same quarter last year, by month.</li>
+              <li>Which renewals are due in the next 90 days, and what are they worth?</li>
+            </ul>
+          </div>
+          <div class="cs-role">
+            <h3>Nonprofits and fundraising</h3>
+            <ul>
+              <li>Which donors gave last year but not this year, largest first?</li>
+              <li>Summarize our history with this major donor before my meeting.</li>
+              <li>How much have we raised toward this campaign's goal?</li>
+            </ul>
+          </div>
+          <div class="cs-role">
+            <h3>Sales</h3>
+            <ul>
+              <li>Which of my deals over $50,000 have gone quiet for 30 days?</li>
+              <li>What did we last discuss with this account?</li>
+              <li>Draft a follow-up email to each of these contacts.</li>
+            </ul>
+          </div>
+          <div class="cs-role">
+            <h3>Operations and service</h3>
+            <ul>
+              <li>Which cases have been open more than two weeks, and who owns them?</li>
+              <li>Which accounts are missing a billing contact?</li>
+              <li>Find likely duplicate contacts at our top 20 accounts.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="cs-after-roles">Claude also works with your email, documents and other connected tools, so it can combine Salesforce data with the rest of your work. That's the part a Salesforce report can't do.</p>
+      </section>
+
+      <section id="is-it-safe">
+        <h2>Is it safe to connect Claude to Salesforce?</h2>
+        <p>Yes, when it's set up carefully. Each person signs in with their own Salesforce login, so Claude can only see and change what that person already could. Your existing Salesforce permissions all still apply. If someone can't see salary data in Salesforce, Claude can't show it to them either.</p>
+        <p>You also decide what Claude is allowed to do. We recommend starting read-only with a small group, then letting Claude create and update records once the team trusts the results.</p>
+        <p>Two things deserve a careful look before rollout. First, <strong>who can see what</strong>: many orgs give people far more access than they need, and Claude makes that easier to notice. Second, <strong>your Claude plan's data settings</strong>: confirm how your plan handles and keeps the information your team shares with it.</p>
+      </section>
+
+      <section id="vs-agentforce">
+        <h2>Do you need Agentforce? Claude vs. Agentforce</h2>
+        <p>No. Claude and Agentforce solve different problems. Agentforce builds AI agents that run inside Salesforce. Claude brings Salesforce into the chat window where people already work. Many teams will use both.</p>
+        <div class="cs-table-wrap">
+          <table class="cs-table">
+            <thead>
+              <tr><th scope="col"><span class="visually-hidden">Topic</span></th><th scope="col">Claude connected to Salesforce</th><th scope="col">Agentforce</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Where people use it</th><td>In Claude, next to email, documents and other tools</td><td>Inside Salesforce and Slack</td></tr>
+              <tr><th scope="row">Best for</th><td>Questions, analysis, summaries, drafting and quick updates</td><td>Agents built into your Salesforce processes, including customer-facing ones</td></tr>
+              <tr><th scope="row">Who it's for</th><td>Staff who want answers without building reports</td><td>Customers, and staff working in Salesforce screens</td></tr>
+              <tr><th scope="row">Access</th><td>Each person signs in as themselves; Salesforce permissions apply</td><td>Set up in Salesforce for each agent</td></tr>
+              <tr><th scope="row">Cost</th><td>Your Claude plan, on a supported Salesforce edition</td><td>Priced by Salesforce</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="the-catch">
+        <h2>The catch: Claude is only as good as your Salesforce data</h2>
+        <p>In MarketWatch, Jon called the Claude connection a game changer. He also called it a gamble for Salesforce: by opening its data to outside AI assistants, Salesforce becomes easier to use and easier to replace. For Salesforce customers, that trade mostly works in your favor. You can use the AI you already pay for.</p>
+        <p>The bigger risk is closer to home. Claude answers from whatever is in your org. If your org has duplicate accounts, stale opportunities or three fields that all mean "status," Claude will give confident answers built on that mess. AI doesn't clean up a messy Salesforce. It makes the mess faster to find and easier to repeat.</p>
+        <p>That's why we look at data quality and permissions before we connect anything. A cleaner org gets better answers on day one. If you're not sure where yours stands, start with a <a href="/health-assessment/">free Salesforce health assessment</a>.</p>
+      </section>
+
+      <section id="how-we-help">
+        <h2>How Blue Engine helps you use Claude with Salesforce</h2>
+        <p>Blue Engine is a Salesforce Registered Consulting Partner. We set up the Claude connection and make sure what's behind it is worth asking about. We use Claude with our own Salesforce org every day, so we know where it shines and where it trips.</p>
+        <ul class="cs-helps">
+          <li><strong>Readiness check.</strong> Your Salesforce edition, who can see what, and how clean the data is.</li>
+          <li><strong>Setup.</strong> We switch on the connection and test it with your team's real questions.</li>
+          <li><strong>Guardrails.</strong> Start read-only, then decide who gets to create and update records.</li>
+          <li><strong>Training.</strong> We show your team which questions work well and how to check an answer.</li>
+          <li><strong>Ongoing support.</strong> As part of <a href="/services/#acc-managed">Salesforce managed services</a>, we keep the connection, permissions and data in shape.</li>
+        </ul>
+        <p class="cs-fine">Claude is made by Anthropic. Blue Engine sets up the connection to your Salesforce org; we're an independent Salesforce partner and aren't affiliated with Anthropic.</p>
+      </section>
+
+      <section id="get-started">
+        <h2>What it takes to get started</h2>
+        <p>Less than most teams expect. You need three things:</p>
+        <div class="cs-needs">
+          <div class="cs-need">
+            <h3>The right Salesforce edition</h3>
+            <p>Enterprise Edition or above. Many nonprofits already have it through Salesforce's Power of Us program.</p>
+          </div>
+          <div class="cs-need">
+            <h3>Claude for your team</h3>
+            <p>A Claude plan for the people who'll use it. Most plans can connect to Salesforce.</p>
+          </div>
+          <div class="cs-need">
+            <h3>An admin to switch it on</h3>
+            <p>No developer or custom code. We can do this part for you.</p>
+          </div>
+        </div>
+        <div class="cs-inline-cta"><a href="/contact/" class="btn-primary">Talk to us about getting started</a></div>
+      </section>
+
+      <section id="for-admins" class="cs-admin">
+        <p class="cs-admin-tag">For your Salesforce admin</p>
+        <h2>How the connection works</h2>
+        <p>Claude connects to Salesforce through Salesforce's hosted MCP servers, a secure doorway Salesforce built so AI assistants can work with your org. MCP (Model Context Protocol) is the open standard Claude uses to connect to other software. Salesforce made its hosted MCP servers generally available in April 2026, on Enterprise Edition and above. Setup takes four steps:</p>
+        <ol class="cs-steps">
+          <li>
+            <div>
+              <h3>Turn on the Salesforce side</h3>
+              <p>A Salesforce admin turns on the hosted MCP server in Setup. It's off by default.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Set up secure sign-in</h3>
+              <p>The admin registers Claude as an approved app (OAuth), so people sign in with their own Salesforce login. No shared passwords or integration users.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Add Salesforce to Claude</h3>
+              <p>Salesforce is added as a connector in Claude. On Claude's Team and Enterprise plans, an admin can add it once for everyone.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Each person signs in</h3>
+              <p>The first time someone uses it, they log in to Salesforce. From then on, Claude works as that person, with their profile, permission sets, sharing rules and field-level security.</p>
+            </div>
+          </li>
+        </ol>
+        <p class="cs-source">Sources: Salesforce Developers, <a href="https://developer.salesforce.com/blogs/2026/04/salesforce-hosted-mcp-servers-are-now-generally-available" target="_blank" rel="noopener">Salesforce Hosted MCP Servers Are Now Generally Available</a> and <a href="https://developer.salesforce.com/blogs/2026/05/connect-claude-with-salesforce-hosted-mcp-servers" target="_blank" rel="noopener">Connect Claude with Salesforce Hosted MCP Servers</a>.</p>
+      </section>
+
+      <section id="faq">
+        <h2>Questions about Claude and Salesforce</h2>
+        <div class="cs-faq">
+          <details>
+            <summary>Can Claude connect to Salesforce?</summary>
+            <p>Yes. Since April 2026, Salesforce has offered a built-in way for Claude to read your Salesforce data and, if you allow it, create and update records. Each person signs in with their own Salesforce login.</p>
+          </details>
+          <details>
+            <summary>Can AI build our Salesforce reports for us?</summary>
+            <p>For many everyday questions, you won't need a report. Your team asks Claude and gets the answer from live Salesforce data. Reports and dashboards still matter for the numbers you track every week, and we build those too.</p>
+          </details>
+          <details>
+            <summary>Do we need a developer to set this up?</summary>
+            <p>No custom code is needed. A Salesforce admin turns the connection on and sets permissions. We can handle that for you.</p>
+          </details>
+          <details>
+            <summary>Will Claude show people data they shouldn't see?</summary>
+            <p>No. Claude works as the signed-in person, so it follows the same sharing rules and field permissions as Salesforce. A permissions review before rollout is still smart, because many orgs give people more access than they need.</p>
+          </details>
+          <details>
+            <summary>Can Claude change our Salesforce records?</summary>
+            <p>Yes, if your admin turns that on and the person using Claude has permission to edit those records in Salesforce. We recommend starting read-only.</p>
+          </details>
+          <details>
+            <summary>Do we need Agentforce to use Claude with Salesforce?</summary>
+            <p>No. The Claude connection doesn't use Agentforce. You can use either one, or both.</p>
+          </details>
+          <details>
+            <summary>Which Salesforce edition do we need?</summary>
+            <p>Salesforce says its hosted MCP servers, which Claude connects through, are available on Enterprise Edition and above. Many nonprofits have Enterprise Edition through Salesforce's Power of Us program. Not sure which you have? We can check in a few minutes.</p>
+          </details>
+          <details>
+            <summary>Which Claude plan do we need?</summary>
+            <p>Most Claude plans can add Salesforce as a connector. On Team and Enterprise plans, an admin can set it up once for the whole organization.</p>
+          </details>
+          <details>
+            <summary>How does Claude connect to Salesforce technically?</summary>
+            <p>Through Salesforce's hosted MCP servers. MCP (Model Context Protocol) is the open standard Claude uses to connect to other software. An admin turns the server on and sets up secure sign-in, and each person signs in with their own Salesforce login. <a href="#for-admins">See the setup steps</a>.</p>
+          </details>
+        </div>
+      </section>
+
+    </article>
+  </div>
+</main>
+
+<section class="cs-cta">
+  <div class="cs-cta-inner">
+    <h2>Want Claude connected to your Salesforce?</h2>
+    <p>Tell us how your team uses Salesforce today. We'll tell you what Claude can do with it, and what to fix first.</p>
+    <div class="cs-cta-btns">
+      <a href="/contact/" class="btn-primary">Schedule a call</a>
+      <a href="/health-assessment/" class="btn btn-outline-light">Get a free health check</a>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="/footer.js"></script>
+</body>
+</html>
